@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8, maximum-scale=1.0, user-scalable=no">
+    <title>💖 She Said Yes! 💖</title>
+    <!-- Importing Google Fonts for English Script and Urdu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            font-family: 'Outfit', sans-serif; /* Modern clean font */
+            overflow-x: hidden;
+            position: relative;
+            color: #fff;
+        }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Main Content */
+        .celebration-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 40px 20px 100px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Floating Background */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            animation: float-around 15s ease-in-out infinite;
+            opacity: 0.4;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        @keyframes float-around {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(10deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(30px) rotate(-10deg); }
+        }
+
+        /* Big Animated Heart */
+        .mega-heart {
+            font-size: 100px;
+            animation: mega-heartbeat 1s ease-in-out infinite;
+            filter: drop-shadow(0 0 50px rgba(255,105,180,0.8));
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .mega-heart:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes mega-heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Main Message */
+        .main-message {
+            text-align: center;
+            animation: fade-in-up 1s ease-out 0.3s both;
+            margin-bottom: 40px;
+        }
+
+        @keyframes fade-in-up {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .yay-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ffffff;
+            text-shadow: 
+                0 0 20px rgba(255,105,180,1),
+                0 0 40px rgba(168,85,247,0.8);
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .yay-text .name-celebrate {
+            display: block;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #ffd700, #ffaa00, #fff176);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 20px rgba(255,215,0,0.6));
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 45px 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 
+                0 8px 32px 0 rgba(31, 38, 135, 0.37),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            animation: fade-in-up 1s ease-out 0.6s both;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,105,180,0.1), transparent);
+            animation: shimmer 5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* English Letter Styling */
+        .love-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ff69b4;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(255,105,180,0.5);
+        }
+
+        .love-text {
+            font-size: 1.15rem;
+            color: #e0e0e0;
+            line-height: 1.8;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .love-text p {
+            margin-bottom: 18px;
+        }
+
+        .highlight-text {
+            color: #ffd700;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ff69b4;
+            margin-top: 30px;
+            display: block;
+        }
+
+        /* Urdu Poetry Card Styling */
+        .poetry-card {
+            background: linear-gradient(135deg, rgba(48, 43, 99, 0.6), rgba(15, 12, 41, 0.8));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.1),
+                inset 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            direction: rtl;
+            font-size: 1.3rem; /* Increased size for readability */
+            line-height: 2.4;
+            color: #ffeba7;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            padding: 10px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .urdu-couplet {
+            margin-bottom: 25px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .urdu-couplet:last-child {
+            border-bottom: none;
+        }
+
+        .poetry-deco {
+            font-size: 2rem;
+            color: rgba(255,255,255,0.2);
+            margin: 10px 0;
+        }
+
+        /* Interactive Buttons */
+        .buttons-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+            animation: fade-in-up 1s ease-out 1.3s both;
+            z-index: 20;
+        }
+
+        .action-btn {
+            padding: 15px 35px;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff1493 50%, #a855f7 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(255,105,180,0.4);
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255,105,180,0.6);
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Love Jar */
+        .love-jar-section {
+            margin-top: 50px;
+            text-align: center;
+            animation: fade-in-up 1s ease-out 1s both;
+        }
+
+        .love-jar {
+            font-size: 100px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 30px rgba(255,105,180,0.5));
+            animation: jar-wiggle 3s ease-in-out infinite;
+        }
+
+        .love-jar:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        @keyframes jar-wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        /* Virtual Hug Animation */
+        .hug-animation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hug-animation.show {
+            animation: hug-gif-appear 3.5s ease-out forwards;
+        }
+
+        .hug-gif {
+            width: clamp(220px, 55vw, 380px);
+            border-radius: 25px;
+            box-shadow: 0 0 50px rgba(255,105,180,0.6);
+            border: 4px solid #fff;
+        }
+
+        @keyframes hug-gif-appear {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            15% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+            25% { transform: translate(-50%, -50%) scale(1); }
+            80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+        }
+
+        .hug-message {
+            position: fixed;
+            top: calc(50% + 220px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 105, 180, 0.9);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 3001;
+            white-space: nowrap;
+        }
+
+        .hug-message.show {
+            animation: fade-in-out-msg 3.5s ease forwards;
+        }
+
+        @keyframes fade-in-out-msg {
+            0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            80% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+
+        /* Popup */
+        .love-note-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+            border: 2px solid #ffd700;
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            z-index: 2000;
+            box-shadow: 0 0 100px rgba(0,0,0,0.8);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .love-note-popup.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .close-note-btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Click Hearts */
+        .click-heart {
+            position: fixed;
+            pointer-events: none;
+            animation: pop-heart 1s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes pop-heart {
+            0% { opacity: 1; transform: scale(0) translateY(0); }
+            100% { opacity: 0; transform: scale(1.5) translateY(-60px); }
+        }
+
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 9999;
+            font-size: 24px;
+            box-shadow: 0 0 20px rgba(255,105,180,0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .yay-text { font-size: 2.5rem; }
+            .yay-text .name-celebrate { font-size: 3rem; }
+            .glass-card { padding: 30px 20px; }
+            .urdu-text { font-size: 1.1rem; line-height: 2.2; }
+            .action-btn { width: 100%; margin-bottom: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Floating Background -->
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <!-- Main Content -->
+    <div class="celebration-container">
+        <div class="mega-heart" onclick="burstConfetti()">💖</div>
+        
+        <div class="main-message">
+            <h1 class="yay-text">
+                YAY! 🎉
+                <span class="name-celebrate">Omama Said Yes!</span>
+            </h1>
+        </div>
+
+        <!-- ENGLISH LETTER CARD -->
+        <div class="glass-card">
+            <h2 class="love-title">My Dearest Bacha</h2>
+            
+            <div class="love-text">
+                <p>On this special day, I want to share my heart with you. From the moment I saw you, I’ve been adoring you from a distance, captivated by your pure soul and the secret beauty that lies within you—like the wondrous beauty of nature itself.</p>
+                
+                <p>Our small talk recently made me realize how <span class="highlight-text">truly special you are</span>, and in that moment, I knew you are the one for me. My love for you is simple and sincere; I only wish for your happiness and well-being.</p>
+                
+                <p>I don’t seek anything in return, only that you find joy and fulfillment in everything you do. My love is selfless, and my only desire is to see you smile, free and radiant.</p>
+                
+                <p>You are my <span class="highlight-text">Bacha</span>, my inspiration, and I hope, in some way, my love can be a gentle blessing in your life.</p>
+                
+                <span class="signature">Forever Yours, ❤️</span>
+            </div>
+        </div>
+
+        <!-- URDU POETRY CARD -->
+        <div class="glass-card poetry-card">
+            <div class="poetry-deco">✨</div>
+            <div class="urdu-text">
+                <div class="urdu-couplet">
+                    یقیں کر، یہ محبت کوئی صدا نہیں جو لوٹ آئے<br>
+                    یہ وہ دعا ہے جو فقط عرش تک جا کے ٹھہر جائے
+                </div>
+                <div class="urdu-couplet">
+                    تو جانتی ہے مرے دل کی ہر لرزتی ہوئی سرگوشی<br>
+                    پھر بھی دل اقرار کو آنکھوں میں چرا کر لے آئے
+                </div>
+                <div class="urdu-couplet">
+                    میں تیرے در پہ خواہشوں کا ہجوم کیوں لے آؤں<br>
+                    میرا جنوں تو بس تری دہلیز پہ سر رکھ جائے
+                </div>
+                <div class="urdu-couplet">
+                    یہ عشق طلب نہیں، یہ عطا کی طرح بہتا ہے<br>
+                    دریا ہو کے بھی صحرا کی پیاس خود سہ جائے
+                </div>
+                <div class="urdu-couplet">
+                    تری رضا کی خاطر جلنا بھی اگر لازم ہو<br>
+                    یہ دل چراغ بن کے اندھیروں میں مسکرائے
+                </div>
+                <div class="urdu-couplet">
+                    میں نام ترا لکھوں سانسوں کی کتابوں پر<br>
+                    اور وقت کی ہر گرد اسے پڑھ کے سنبھل جائے
+                </div>
+                <div class="urdu-couplet">
+                    مجھے نہ وصل کی چاہ، نہ وعدوں کی تمنا ہے<br>
+                    میرا خلوص خود اپنے صلے سے مکر جائے
+                </div>
+                <div class="urdu-couplet">
+                    تو خوش رہے، یہی میری عبادت کا حاصل ہے<br>
+                    میرا نصیب تری راہ میں بچھ کر بھی نکھر جائے
+                </div>
+                <div class="urdu-couplet">
+                    اگر کبھی تجھے میری خاموشی پکارے<br>
+                    سمجھ لینا کوئی دیوانہ دعا میں بکھر جائے
+                </div>
+                <div class="urdu-couplet">
+                    یہ عشق مرا اعلان بھی ہے اور فنا بھی<br>
+                    جو لوٹ کے کچھ نہ مانگے، بس تجھ پہ ہی ٹھہر جائے۔
+                </div>
+            </div>
+            <div class="poetry-deco">✨</div>
+        </div>
+
+        <!-- Interactive Buttons -->
+        <div class="buttons-row">
+            <button class="action-btn" onclick="burstConfetti()">🎉 More Confetti!</button>
+            <button class="action-btn secondary" onclick="sendVirtualHug()">🤗 Send a Hug!</button>
+        </div>
+
+        <!-- Love Jar Section -->
+        <div class="love-jar-section">
+            <h3 style="margin-bottom: 15px; color: #ffd700;">✨ Tap the jar for a reason ✨</h3>
+            <div class="love-jar" onclick="openLoveNote()">🏺</div>
+        </div>
+    </div>
+
+    <!-- Overlay & Popups -->
+    <div class="overlay" id="overlay" onclick="closeLoveNote()"></div>
+
+    <div class="love-note-popup" id="loveNotePopup">
+        <div style="font-size: 50px; margin-bottom: 15px;" id="noteEmoji">💕</div>
+        <p style="color: #a855f7; font-size: 0.9rem; margin-bottom: 15px;" id="noteNumber">Reason #1</p>
+        <p style="font-size: 1.3rem; line-height: 1.5; margin-bottom: 20px;" id="noteText">Loading...</p>
+        <button class="close-note-btn" onclick="closeLoveNote()">Close</button>
+    </div>
+
+    <!-- Virtual Hug Animation -->
+    <div class="hug-animation" id="hugAnimation">
+        <img src="bear-hug2.webp" alt="Virtual Hug" class="hug-gif" onerror="this.src='https://media.giphy.com/media/l41YkxvU8c7J7Bba0/giphy.gif'">
+    </div>
+    <div class="hug-message" id="hugMessage">Sending you the biggest virtual hug! 🤗💖</div>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="Cupid.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicToggle" class="music-btn" onclick="toggleMusic()">🎵</button>
+
+    <script>
+        // --- CONFETTI LOGIC ---
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        let confettiParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const colors = ['#ff69b4', '#ff1493', '#ffd700', '#ffffff', '#a855f7'];
+
+        class Confetti {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 10 + 5;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.speedY = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 2 - 1;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y > canvas.height) this.y = -10;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initConfetti() {
+            for (let i = 0; i < 100; i++) confettiParticles.push(new Confetti());
+            animateConfetti();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiParticles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        function burstConfetti() {
+            for (let i = 0; i < 50; i++) {
+                let p = new Confetti();
+                p.y = canvas.height / 2;
+                p.speedY = Math.random() * -10 - 5;
+                confettiParticles.push(p);
+            }
+        }
+
+        // --- FLOATING BG ---
+        function createFloatingItems() {
+            const container = document.getElementById('floatingBg');
+            const items = ['💕', '💖', '✨', '🦋', '🌸'];
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-item';
+                el.innerHTML = items[Math.floor(Math.random() * items.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.top = Math.random() * 100 + 'vh';
+                el.style.fontSize = (Math.random() * 30 + 10) + 'px';
+                el.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // --- LOVE JAR ---
+        const reasons = [
+            {emoji:"😊", text:"I love your beautiful smile."},
+            {emoji:"✨", text:"Your pure soul captivates me."},
+            {emoji:"🦋", text:"You give me butterflies."},
+            {emoji:"💖", text:"You are my inspiration."},
+            {emoji:"🏠", text:"You feel like home."},
+            {emoji:"🌟", text:"I love your secret beauty."}
+        ];
+
+        function openLoveNote() {
+            const r = reasons[Math.floor(Math.random() * reasons.length)];
+            document.getElementById('noteEmoji').innerText = r.emoji;
+            document.getElementById('noteText').innerText = r.text;
+            document.getElementById('loveNotePopup').classList.add('show');
+            document.getElementById('overlay').classList.add('show');
+            burstConfetti();
+        }
+
+        function closeLoveNote() {
+            document.getElementById('loveNotePopup').classList.remove('show');
+            document.getElementById('overlay').classList.remove('show');
+        }
+
+        // --- HUG ANIMATION ---
+        function sendVirtualHug() {
+            const hugAnim = document.getElementById('hugAnimation');
+            const hugMsg = document.getElementById('hugMessage');
+            hugAnim.classList.add('show');
+            hugMsg.classList.add('show');
+            burstConfetti();
+            setTimeout(() => {
+                hugAnim.classList.remove('show');
+                hugMsg.classList.remove('show');
+            }, 3500);
+        }
+
+        // --- MUSIC ---
+        const music = document.getElementById('bgMusic');
+        let playing = false;
+        function toggleMusic() {
+            if (playing) {
+                music.pause();
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                music.play();
+                document.getElementById('musicToggle').innerText = '⏸️';
+            }
+            playing = !playing;
+        }
+
+        // --- CLICK HEARTS ---
+        document.addEventListener('click', (e) => {
+            if(e.target.closest('button') || e.target.closest('.love-jar')) return;
+            const h = document.createElement('div');
+            h.className = 'click-heart';
+            h.innerText = '💖';
+            h.style.left = e.clientX + 'px';
+            h.style.top = e.clientY + 'px';
+            h.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 1000);
+        });
+
+        // Initialize
+        initConfetti();
+        createFloatingItems();
+
+        // Autoplay music attempt
+        document.body.addEventListener('click', () => {
+            if(!playing) toggleMusic();
+        }, {once:true});
+
+    </script>
+</body>
+</html>
